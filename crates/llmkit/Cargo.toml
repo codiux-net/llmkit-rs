@@ -1,5 +1,5 @@
 [package]
-name = "llmkit"
+name = "llmkit-rs"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -10,6 +10,11 @@ description = "Unified multi-provider async LLM client for Rust — OpenAI, Anth
 keywords = ["llm", "openai", "anthropic", "ollama", "ai"]
 categories = ["api-bindings", "asynchronous"]
 readme = "README.md"
+
+# Published as `llmkit-rs` (the name `llmkit` is taken), but the library is
+# imported as `llmkit` for ergonomics: `use llmkit::prelude::*;`.
+[lib]
+name = "llmkit"
 
 [dependencies]
 llmkit-core.workspace = true
@@ -36,23 +41,3 @@ ollama = ["dep:llmkit-ollama"]
 tokio = { version = "1", features = ["full", "test-util", "macros"] }
 futures = { workspace = true }
 tracing-subscriber = "0.3"
-
-[[example]]
-name = "basic_chat"
-path = "../../examples/basic_chat.rs"
-
-[[example]]
-name = "streaming"
-path = "../../examples/streaming.rs"
-
-[[example]]
-name = "tool_calling"
-path = "../../examples/tool_calling.rs"
-
-[[example]]
-name = "multi_provider"
-path = "../../examples/multi_provider.rs"
-
-[[example]]
-name = "cost_tracking"
-path = "../../examples/cost_tracking.rs"

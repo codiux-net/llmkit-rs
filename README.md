@@ -6,7 +6,7 @@ one Tower middleware stack — across **OpenAI**, **Anthropic**, and local
 
 ```toml
 [dependencies]
-llmkit = "0.1"
+llmkit-rs = "0.1"   # published as `llmkit-rs`; imported as `llmkit`
 tokio = { version = "1", features = ["full"] }
 ```
 

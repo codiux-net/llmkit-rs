@@ -13,7 +13,7 @@ cargo publish -p llmkit-openai
 cargo publish -p llmkit-anthropic
 cargo publish -p llmkit-ollama
 cargo publish -p llmkit-tower
-cargo publish -p llmkit
+cargo publish -p llmkit-rs   # the facade; imported as `llmkit`
 ```
 
 Before publishing:
