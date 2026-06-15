@@ -21,7 +21,7 @@ async fn main() -> LlmResult<()> {
 }
 ```
 
-See the [repository](https://github.com/codiux/llmkit-rs) for the full guide,
+See the [repository](https://github.com/codiux-net/llmkit-rs) for the full guide,
 examples, and the per-provider crates.
 
 ## Cargo features
