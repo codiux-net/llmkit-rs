@@ -1,6 +1,6 @@
 //! Procedural macros for `llmkit-rs`.
 //!
-//! Provides `#[derive(ToolSchema)]`, which implements [`llmkit_core::ToolSchema`]
+//! Provides `#[derive(ToolSchema)]`, which implements `llmkit_core::ToolSchema`
 //! for a tool input struct, emitting a JSON Schema via `schemars`.
 //!
 //! ```ignore
@@ -24,7 +24,7 @@ use syn::{parse_macro_input, DeriveInput};
 
 mod tool_schema;
 
-/// Derive [`llmkit_core::ToolSchema`] for a struct.
+/// Derive `llmkit_core::ToolSchema` for a struct.
 ///
 /// Reads `#[tool(name = "...", description = "...")]`; both are optional (`name`
 /// defaults to the lowercased type name). The type must also derive

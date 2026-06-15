@@ -37,10 +37,11 @@ impl Tool {
 }
 
 /// How the model should choose among available tools.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ToolChoice {
     /// Model decides whether and which tool to call.
+    #[default]
     Auto,
     /// Model must call at least one tool.
     Any,
@@ -48,12 +49,6 @@ pub enum ToolChoice {
     None,
     /// Model must call the named tool.
     Tool(String),
-}
-
-impl Default for ToolChoice {
-    fn default() -> Self {
-        ToolChoice::Auto
-    }
 }
 
 /// A tool invocation requested by the model.
