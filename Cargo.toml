@@ -1,0 +1,63 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/llmkit-core",
+    "crates/llmkit-openai",
+    "crates/llmkit-anthropic",
+    "crates/llmkit-ollama",
+    "crates/llmkit-tower",
+    "crates/llmkit-macros",
+    "crates/llmkit",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/codiux/llmkit-rs"
+authors = ["llmkit-rs contributors"]
+description = "Unified multi-provider async LLM client for Rust (OpenAI, Anthropic, Ollama)"
+
+[workspace.dependencies]
+# Internal crates
+llmkit-core = { version = "0.1.0", path = "crates/llmkit-core" }
+llmkit-openai = { version = "0.1.0", path = "crates/llmkit-openai" }
+llmkit-anthropic = { version = "0.1.0", path = "crates/llmkit-anthropic" }
+llmkit-ollama = { version = "0.1.0", path = "crates/llmkit-ollama" }
+llmkit-tower = { version = "0.1.0", path = "crates/llmkit-tower" }
+llmkit-macros = { version = "0.1.0", path = "crates/llmkit-macros" }
+
+# Async runtime + utilities
+tokio = { version = "1", features = ["full"] }
+futures = "0.3"
+futures-core = "0.3"
+async-trait = "0.1"
+async-stream = "0.3"
+pin-project-lite = "0.2"
+
+# HTTP + SSE
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls"] }
+eventsource-stream = "0.2"
+bytes = "1"
+
+# Serde
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Tower middleware
+tower = { version = "0.5", features = ["util"] }
+
+# Schema + errors + tracing
+schemars = { version = "0.8", features = ["derive"] }
+thiserror = "1"
+tracing = "0.1"
+
+# proc-macro
+proc-macro2 = "1"
+quote = "1"
+syn = { version = "2", features = ["full", "extra-traits"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"

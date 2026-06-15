@@ -1,0 +1,22 @@
+[package]
+name = "llmkit-ollama"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Ollama (local Llama/Mistral) provider adapter for llmkit-rs"
+keywords = ["ollama", "llama", "mistral", "llm", "local"]
+categories = ["api-bindings", "asynchronous"]
+
+[dependencies]
+llmkit-core.workspace = true
+tokio.workspace = true
+futures.workspace = true
+async-trait.workspace = true
+async-stream.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true

@@ -1,0 +1,26 @@
+[package]
+name = "llmkit-openai"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "OpenAI (GPT-4o, o1) provider adapter for llmkit-rs"
+keywords = ["openai", "gpt", "llm", "async", "client"]
+categories = ["api-bindings", "asynchronous"]
+
+[dependencies]
+llmkit-core.workspace = true
+tokio.workspace = true
+futures.workspace = true
+async-trait.workspace = true
+async-stream.workspace = true
+reqwest.workspace = true
+eventsource-stream.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true }

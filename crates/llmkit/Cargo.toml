@@ -1,0 +1,58 @@
+[package]
+name = "llmkit"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Unified multi-provider async LLM client for Rust — OpenAI, Anthropic, Ollama, with Tower middleware"
+keywords = ["llm", "openai", "anthropic", "ollama", "ai"]
+categories = ["api-bindings", "asynchronous"]
+readme = "README.md"
+
+[dependencies]
+llmkit-core.workspace = true
+llmkit-macros.workspace = true
+llmkit-tower.workspace = true
+llmkit-openai = { workspace = true, optional = true }
+llmkit-anthropic = { workspace = true, optional = true }
+llmkit-ollama = { workspace = true, optional = true }
+async-trait.workspace = true
+futures.workspace = true
+tokio.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+
+[features]
+default = ["openai", "anthropic", "ollama"]
+openai = ["dep:llmkit-openai"]
+anthropic = ["dep:llmkit-anthropic"]
+ollama = ["dep:llmkit-ollama"]
+
+[dev-dependencies]
+tokio = { workspace = true }
+futures = { workspace = true }
+tracing-subscriber = "0.3"
+
+[[example]]
+name = "basic_chat"
+path = "../../examples/basic_chat.rs"
+
+[[example]]
+name = "streaming"
+path = "../../examples/streaming.rs"
+
+[[example]]
+name = "tool_calling"
+path = "../../examples/tool_calling.rs"
+
+[[example]]
+name = "multi_provider"
+path = "../../examples/multi_provider.rs"
+
+[[example]]
+name = "cost_tracking"
+path = "../../examples/cost_tracking.rs"
