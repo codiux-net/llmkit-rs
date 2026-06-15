@@ -20,11 +20,11 @@ pub fn expand(input: DeriveInput) -> syn::Result<TokenStream> {
             }
 
             fn input_schema() -> ::serde_json::Value {
+                // Serialize the whole RootSchema so nested-type definitions (the
+                // `$ref` targets for Vec<Struct>, Option<Struct>, …) are retained.
                 let schema = ::schemars::schema_for!(#ident);
-                let mut value = ::serde_json::to_value(schema.schema)
+                let mut value = ::serde_json::to_value(schema)
                     .expect("schemars schema is always serializable");
-                // Tool input schemas must be JSON objects; ensure the type is set
-                // and drop the schemars-injected "$schema"/"title" noise.
                 if let ::serde_json::Value::Object(ref mut map) = value {
                     map.entry("type").or_insert(::serde_json::json!("object"));
                     map.remove("$schema");
